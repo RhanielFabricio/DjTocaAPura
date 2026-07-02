@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>#DjTocaAPura 🎧</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        ao vivo
+      </div>
+      <h1>#DjTocaAPura</h1>
+      <p>Sugira sua música e vote na playlist da festa 🎧</p>
+      <button id="dj-toggle" class="dj-toggle-btn" title="Acesso restrito ao DJ">
+        <i class="fas fa-headphones"></i> Modo DJ
+      </button>
+    </header>
+
+    <section class="form-section">
+      <p class="form-label">Sua sugestão</p>
+      <form id="sugestao-form">
+        <input type="text" id="nomeMusica" placeholder="Nome da música" required />
+        <input type="text" id="nomeArtista" placeholder="Artista / quem canta" required />
+        <input type="text" id="nomeUsuario" placeholder="Seu nome (opcional)" />
+        <input type="text" id="linkMusica" placeholder="Link da música (Spotify, YouTube, Deezer...)" />
+        <button type="submit">
+          <i class="fas fa-paper-plane"></i> Sugerir música
+        </button>
+      </form>
+      <p class="form-hint">
+        <i class="fas fa-circle-info"></i>
+        Se seu pedido já foi feito antes, apenas curta. As músicas com mais votos serão adicionadas à playlist.
+      </p>
+    </section>
+
+    <section class="playlist-section">
+      <div class="section-header">
+        <h2>Playlist da galera 🔥</h2>
+        <span class="sort-badge">mais votadas</span>
+      </div>
+      <div id="dj-filters" class="dj-filters hidden">
+        <button class="filter-btn active" data-filtro="todas">Todas</button>
+        <button class="filter-btn" data-filtro="pendente">Pendentes</button>
+        <button class="filter-btn" data-filtro="obtida">Já tenho</button>
+        <button class="filter-btn" data-filtro="tocada">Tocadas</button>
+      </div>
+      <ul id="playlist">
+        <!-- Músicas sugeridas aparecerão aqui -->
+      </ul>
+    </section>
+
+  </div>
+
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
