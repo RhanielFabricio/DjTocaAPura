@@ -51,11 +51,32 @@
         <button class="filter-btn" data-filtro="obtida">Já tenho</button>
         <button class="filter-btn" data-filtro="tocada">Tocadas</button>
       </div>
-      <ul id="playlist">
-        <!-- Músicas sugeridas aparecerão aqui -->
-      </ul>
+      <ul id="playlist"></ul>
     </section>
 
+  </div>
+
+  <!-- Modal de Login do DJ -->
+  <div id="dj-modal" class="dj-modal hidden">
+    <div class="dj-modal-box">
+      <button id="dj-modal-close" class="dj-modal-close" title="Fechar">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="dj-modal-icon">
+        <i class="fas fa-headphones"></i>
+      </div>
+      <h2 class="dj-modal-title">Modo DJ</h2>
+      <p class="dj-modal-sub">Acesso restrito ao DJ</p>
+      <div id="dj-login-error" class="dj-login-error hidden">
+        <i class="fas fa-triangle-exclamation"></i>
+        <span id="dj-error-msg">Email ou senha incorretos.</span>
+      </div>
+      <input type="email" id="dj-email" class="dj-input" placeholder="Email" autocomplete="email" />
+      <input type="password" id="dj-senha" class="dj-input" placeholder="Senha" autocomplete="current-password" />
+      <button id="dj-login-btn" class="dj-login-btn">
+        <i class="fas fa-unlock"></i> Entrar
+      </button>
+    </div>
   </div>
 
   <script type="module" src="js/script.js"></script>

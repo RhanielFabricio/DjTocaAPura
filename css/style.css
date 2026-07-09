@@ -6,7 +6,6 @@
   font-family: 'Segoe UI', sans-serif;
 }
 
-/* Body */
 body {
   background-color: #0d0d0d;
   color: #fff;
@@ -36,7 +35,6 @@ header {
   padding: 4px 12px;
   border-radius: 20px;
   margin-bottom: 12px;
-  letter-spacing: 0.5px;
 }
 
 .live-dot {
@@ -62,6 +60,33 @@ header h1 {
 header p {
   color: #888;
   font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* Botão Modo DJ */
+.dj-toggle-btn {
+  background-color: transparent;
+  border: 0.5px solid #444;
+  color: #888;
+  font-size: 11px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.dj-toggle-btn:hover {
+  border-color: #ff7a0060;
+  color: #ff9933;
+}
+
+.dj-toggle-btn.active {
+  border-color: #ff7a00;
+  color: #ff8c00;
+  background-color: #ff7a0015;
 }
 
 /* Formulário */
@@ -98,9 +123,7 @@ form input:focus {
   border-color: #ff7a0060;
 }
 
-form input::placeholder {
-  color: #555;
-}
+form input::placeholder { color: #555; }
 
 form button {
   width: 100%;
@@ -120,306 +143,9 @@ form button {
   transition: background 0.2s, transform 0.1s;
 }
 
-form button:hover {
-  background-color: #e06800;
-}
+form button:hover { background-color: #e06800; }
+form button:active { transform: scale(0.98); }
 
-form button:active {
-  transform: scale(0.98);
-}
-
-/* Playlist */
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.playlist-section h2 {
-  font-size: 16px;
-  font-weight: 500;
-  color: #ccc;
-}
-
-.sort-badge {
-  font-size: 11px;
-  color: #ff8c00;
-  background-color: #ff7a0015;
-  border: 0.5px solid #ff7a0030;
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-#playlist {
-  list-style: none;
-}
-
-/* Item da playlist */
-#playlist li {
-  background-color: #161616;
-  border: 0.5px solid #ff7a0018;
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition: border-color 0.2s;
-}
-
-#playlist li:hover {
-  border-color: #ff7a0040;
-}
-
-/* Número do ranking */
-.rank-number {
-  font-size: 12px;
-  color: #444;
-  min-width: 18px;
-  text-align: center;
-  font-weight: 500;
-}
-
-.rank-number.gold {
-  color: #ff9900;
-}
-
-/* Ícone da música */
-.music-icon {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  background-color: #ff7a0018;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ff8c00;
-  font-size: 16px;
-}
-
-/* Info da música */
-.info {
-  flex: 1;
-  min-width: 0;
-}
-
-.music-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: #eee;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.music-artist {
-  font-size: 12px;
-  color: #666;
-  margin-top: 2px;
-}
-
-.music-artist span {
-  color: #555;
-}
-
-/* Badges */
-.badge-new {
-  display: inline-block;
-  font-size: 9px;
-  color: #ff9900;
-  background-color: #ff990018;
-  border: 0.5px solid #ff990035;
-  padding: 2px 7px;
-  border-radius: 10px;
-  margin-top: 4px;
-}
-
-/* Área de votos */
-.actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 44px;
-}
-
-.vote-count {
-  font-size: 14px;
-  font-weight: 500;
-  color: #ff8c00;
-  line-height: 1;
-}
-
-.vote-label {
-  font-size: 10px;
-  color: #555;
-}
-
-/* Botão de voto */
-button.vote {
-  background-color: transparent;
-  border: none;
-  color: #ff7a00;
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: transform 0.15s, color 0.15s;
-  padding: 2px 4px;
-}
-
-button.vote:hover {
-  transform: scale(1.25);
-  color: #ff4444;
-}
-
-button.vote.voted {
-  color: #ff4444;
-}
-
-/* Empty state */
-.empty-state {
-  text-align: center;
-  padding: 40px 20px;
-  color: #444;
-  font-size: 14px;
-}
-
-.empty-state i {
-  font-size: 2rem;
-  margin-bottom: 12px;
-  display: block;
-  color: #333;
-}
-
-/* Modo DJ */
-.dj-toggle-btn {
-  margin-top: 14px;
-  background-color: transparent;
-  border: 0.5px solid #444;
-  color: #888;
-  font-size: 11px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: border-color 0.2s, color 0.2s;
-}
-
-.dj-toggle-btn:hover {
-  border-color: #ff7a0060;
-  color: #ff9933;
-}
-
-.dj-toggle-btn.active {
-  border-color: #ff7a00;
-  color: #ff8c00;
-  background-color: #ff7a0015;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* Filtros do DJ */
-.dj-filters {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  font-size: 12px;
-  color: #888;
-  background-color: #1a1a1a;
-  border: 0.5px solid #333;
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.filter-btn:hover {
-  border-color: #ff7a0050;
-  color: #ccc;
-}
-
-.filter-btn.active {
-  background-color: #ff7a0018;
-  border-color: #ff7a0060;
-  color: #ff9933;
-}
-
-/* Status da música (item da playlist) */
-.item-status {
-  display: flex;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.status-btn {
-  font-size: 10px;
-  padding: 3px 9px;
-  border-radius: 12px;
-  border: 0.5px solid #333;
-  background-color: #0d0d0d;
-  color: #666;
-  cursor: pointer;
-  transition: all 0.15s;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.status-btn:hover {
-  border-color: #555;
-  color: #999;
-}
-
-.status-btn.obtida.is-active {
-  background-color: #ff7a0018;
-  border-color: #ff7a0060;
-  color: #ff9933;
-}
-
-.status-btn.tocada.is-active {
-  background-color: #1d9e7518;
-  border-color: #1d9e7560;
-  color: #5dcaa5;
-}
-
-/* Link de referência no card (modo DJ) */
-.ref-link {
-  font-size: 11px;
-  color: #555;
-  margin-top: 4px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ref-link a {
-  color: #ff8c00;
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 180px;
-}
-
-.ref-link a:hover {
-  text-decoration: underline;
-}
-
-/* Tag "tocada" esmaece o card */
-#playlist li.is-tocada {
-  opacity: 0.5;
-}
-
-/* Aviso no formulário */
 .form-hint {
   font-size: 12px;
   color: #777;
@@ -432,49 +158,186 @@ button.vote.voted {
   line-height: 1.5;
 }
 
-.form-hint i {
-  color: #ff8c00;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
+.form-hint i { color: #ff8c00; margin-top: 2px; flex-shrink: 0; }
 
-/* Link de referência (visível pra todos) */
-.ref-link {
+/* Playlist */
+.section-header {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.playlist-section h2 { font-size: 16px; font-weight: 500; color: #ccc; }
+
+.sort-badge {
   font-size: 11px;
+  color: #ff8c00;
+  background-color: #ff7a0015;
+  border: 0.5px solid #ff7a0030;
+  padding: 4px 10px;
+  border-radius: 20px;
 }
 
-.ref-link a {
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 170px;
-  color: #888;
+#playlist { list-style: none; }
+
+#playlist li {
+  background-color: #161616;
+  border: 0.5px solid #ff7a0018;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s;
 }
 
-.ref-link a:hover {
-  text-decoration: underline;
+#playlist li:hover { border-color: #ff7a0040; }
+
+.rank-number { font-size: 12px; color: #444; min-width: 18px; text-align: center; font-weight: 500; }
+.rank-number.gold { color: #ff9900; }
+
+.music-icon {
+  width: 40px; height: 40px; min-width: 40px;
+  background-color: #ff7a0018;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #ff8c00; font-size: 16px;
 }
+
+.info { flex: 1; min-width: 0; }
+.music-name { font-size: 14px; font-weight: 500; color: #eee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-artist { font-size: 12px; color: #666; margin-top: 2px; }
+.music-artist span { color: #555; }
+
+.badge-new {
+  display: inline-block; font-size: 9px; color: #ff9900;
+  background-color: #ff990018; border: 0.5px solid #ff990035;
+  padding: 2px 7px; border-radius: 10px; margin-top: 4px;
+}
+
+/* Link plataforma */
+.ref-link { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; }
+.ref-link a { text-decoration: none; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
+.ref-link a:hover { text-decoration: underline; }
 
 .platform-icon {
-  width: 18px;
-  height: 18px;
-  min-width: 18px;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  color: #fff;
+  width: 18px; height: 18px; min-width: 18px;
+  border-radius: 5px; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: #fff;
 }
-
 .platform-icon.spotify { background-color: #1DB954; }
 .platform-icon.youtube { background-color: #FF0000; }
 .platform-icon.deezer { background-color: #A238FF; }
 .platform-icon.applemusic { background-color: #FA2D6E; }
 .platform-icon.soundcloud { background-color: #FF5500; }
 .platform-icon.generic { background-color: #555; }
+
+/* Status DJ */
+.item-status { display: flex; gap: 6px; margin-top: 6px; }
+
+.status-btn {
+  font-size: 10px; padding: 3px 9px; border-radius: 12px;
+  border: 0.5px solid #333; background-color: #0d0d0d; color: #666;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  transition: all 0.15s;
+}
+.status-btn:hover { border-color: #555; color: #999; }
+.status-btn.obtida.is-active { background-color: #ff7a0018; border-color: #ff7a0060; color: #ff9933; }
+.status-btn.tocada.is-active { background-color: #1d9e7518; border-color: #1d9e7560; color: #5dcaa5; }
+
+/* Votos */
+.actions { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 44px; }
+.vote-count { font-size: 14px; font-weight: 500; color: #ff8c00; line-height: 1; }
+.vote-label { font-size: 10px; color: #555; }
+
+button.vote {
+  background-color: transparent; border: none; color: #ff7a00;
+  font-size: 1.2rem; cursor: pointer;
+  transition: transform 0.15s, color 0.15s; padding: 2px 4px;
+}
+button.vote:hover { transform: scale(1.25); color: #ff4444; }
+button.vote.voted { color: #ff4444; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 40px 20px; color: #444; font-size: 14px; }
+.empty-state i { font-size: 2rem; margin-bottom: 12px; display: block; color: #333; }
+
+/* Tocada esmaece */
+#playlist li.is-tocada { opacity: 0.5; }
+
+/* Filtros DJ */
+.dj-filters { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.dj-filters.hidden { display: none; }
+
+.filter-btn {
+  font-size: 12px; color: #888; background-color: #1a1a1a;
+  border: 0.5px solid #333; padding: 6px 12px; border-radius: 20px; cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover { border-color: #ff7a0050; color: #ccc; }
+.filter-btn.active { background-color: #ff7a0018; border-color: #ff7a0060; color: #ff9933; }
+
+.hidden { display: none !important; }
+
+/* Logout */
+.dj-logout-btn {
+  background: transparent; border: 0.5px solid #ff444440; color: #ff6b6b;
+  font-size: 10px; padding: 3px 10px; border-radius: 20px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: border-color 0.2s, color 0.2s; margin-left: 6px;
+}
+.dj-logout-btn:hover { border-color: #ff4444; color: #ff4444; }
+
+/* ===== MODAL DJ ===== */
+.dj-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; padding: 20px; backdrop-filter: blur(4px);
+}
+
+.dj-modal-box {
+  background: #161616; border: 0.5px solid #ff7a0040; border-radius: 16px;
+  padding: 32px 28px; width: 100%; max-width: 360px;
+  position: relative; box-shadow: 0 0 40px #ff7a0020;
+}
+
+.dj-modal-close {
+  position: absolute; top: 14px; right: 14px;
+  background: transparent; border: none; color: #555; font-size: 16px;
+  cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: color 0.2s;
+}
+.dj-modal-close:hover { color: #ccc; }
+
+.dj-modal-icon {
+  width: 52px; height: 52px; background: #ff7a0018; border: 0.5px solid #ff7a0040;
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #ff8c00; margin: 0 auto 16px;
+}
+
+.dj-modal-title { text-align: center; font-size: 18px; font-weight: 500; color: #eee; margin-bottom: 4px; }
+.dj-modal-sub { text-align: center; font-size: 12px; color: #555; margin-bottom: 20px; }
+
+.dj-login-error {
+  background: #ff444418; border: 0.5px solid #ff444440; border-radius: 8px;
+  padding: 10px 14px; font-size: 12px; color: #ff6b6b;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+}
+
+.dj-input {
+  width: 100%; background: #0d0d0d; border: 0.5px solid #2a2a2a;
+  border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #fff;
+  margin-bottom: 10px; outline: none; transition: border-color 0.2s;
+}
+.dj-input:focus { border-color: #ff7a0060; }
+.dj-input::placeholder { color: #555; }
+
+.dj-login-btn {
+  width: 100%; padding: 13px; background: #ff7a00; border: none;
+  border-radius: 8px; font-size: 14px; font-weight: 500; color: #fff;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 4px; transition: background 0.2s, opacity 0.2s;
+}
+.dj-login-btn:hover { background: #e06800; }
+.dj-login-btn:disabled { opacity: 0.5; cursor: not-allowed; }

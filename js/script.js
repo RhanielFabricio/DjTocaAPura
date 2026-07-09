@@ -1,12 +1,24 @@
 import { supabase } from './supabase.js'
 
+// --- Elementos do DOM ---
 const form = document.getElementById('sugestao-form')
 const playlist = document.getElementById('playlist')
 const djToggle = document.getElementById('dj-toggle')
 const linkField = document.getElementById('linkMusica')
 const djFilters = document.getElementById('dj-filters')
+const djModal = document.getElementById('dj-modal')
+const djModalClose = document.getElementById('dj-modal-close')
+const djLoginBtn = document.getElementById('dj-login-btn')
+const djLoginError = document.getElementById('dj-login-error')
+const djErrorMsg = document.getElementById('dj-error-msg')
 
-// Device ID único por navegador (controle de votos)
+// --- Estado ---
+let modoDJ = false
+let filtroAtivo = 'todas'
+let votados = []
+let sugestoes = []
+
+// --- Device ID único por navegador ---
 function getDeviceId() {
   let id = localStorage.getItem('device_id')
   if (!id) {
@@ -16,12 +28,7 @@ function getDeviceId() {
   return id
 }
 
-let modoDJ = localStorage.getItem('modoDJ') === 'true'
-let filtroAtivo = 'todas'
-let votados = []
-let sugestoes = []
-
-// --- Detecta plataforma a partir do link ---
+// --- Detecta plataforma ---
 function detectarPlataforma(link) {
   if (!link) return null
   const l = link.toLowerCase()
@@ -38,33 +45,107 @@ function validarLink(link) {
   try { new URL(link); return true } catch { return false }
 }
 
-// --- Normaliza texto pra comparação ---
+// --- Normaliza texto ---
 function normalizar(texto) {
   return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
 }
 
 function encontrarDuplicada(musica, artista) {
-  const m = normalizar(musica)
-  const a = normalizar(artista)
-  return sugestoes.find(s => normalizar(s.musica) === m && normalizar(s.artista) === a)
+  return sugestoes.find(s =>
+    normalizar(s.musica) === normalizar(musica) &&
+    normalizar(s.artista) === normalizar(artista)
+  )
 }
 
-// --- Modo DJ ---
-function aplicarModoDJ() {
-  document.body.classList.toggle('dj-mode', modoDJ)
-  djToggle.classList.toggle('active', modoDJ)
-  linkField.classList.remove('hidden')
+// ===== AUTH DO DJ =====
+
+function abrirModal() {
+  djModal.classList.remove('hidden')
+  djLoginError.classList.add('hidden')
+  document.getElementById('dj-email').value = ''
+  document.getElementById('dj-senha').value = ''
+  setTimeout(() => document.getElementById('dj-email').focus(), 100)
+}
+
+function fecharModal() {
+  djModal.classList.add('hidden')
+}
+
+async function fazerLogin() {
+  const email = document.getElementById('dj-email').value.trim()
+  const senha = document.getElementById('dj-senha').value
+
+  if (!email || !senha) {
+    djErrorMsg.textContent = 'Preencha email e senha.'
+    djLoginError.classList.remove('hidden')
+    return
+  }
+
+  djLoginBtn.disabled = true
+  djLoginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Entrando...'
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password: senha })
+
+  djLoginBtn.disabled = false
+  djLoginBtn.innerHTML = '<i class="fas fa-unlock"></i> Entrar'
+
+  if (error) {
+    djErrorMsg.textContent = 'Email ou senha incorretos.'
+    djLoginError.classList.remove('hidden')
+    return
+  }
+
+  fecharModal()
+}
+
+async function fazerLogout() {
+  await supabase.auth.signOut()
+}
+
+function atualizarBotaoDJ(session) {
+  modoDJ = !!session
+
+  if (modoDJ) {
+    djToggle.classList.add('active')
+    djToggle.innerHTML = `
+      <i class="fas fa-headphones"></i> Modo DJ
+      <button class="dj-logout-btn" id="btn-logout" title="Sair do Modo DJ">
+        <i class="fas fa-right-from-bracket"></i> Sair
+      </button>`
+    document.getElementById('btn-logout').addEventListener('click', (e) => {
+      e.stopPropagation()
+      fazerLogout()
+    })
+  } else {
+    djToggle.classList.remove('active')
+    djToggle.innerHTML = '<i class="fas fa-headphones"></i> Modo DJ'
+  }
+
   djFilters.classList.toggle('hidden', !modoDJ)
   renderizarPlaylist()
 }
 
-djToggle.addEventListener('click', () => {
-  modoDJ = !modoDJ
-  localStorage.setItem('modoDJ', modoDJ)
-  aplicarModoDJ()
+// Escuta mudanças de sessão em tempo real
+supabase.auth.onAuthStateChange((_event, session) => {
+  atualizarBotaoDJ(session)
 })
 
-// --- Filtros ---
+// Clique no botão Modo DJ
+djToggle.addEventListener('click', async (e) => {
+  if (e.target.closest('#btn-logout')) return
+  const { data: { session } } = await supabase.auth.getSession()
+  if (!session) abrirModal()
+})
+
+// Fechar modal
+djModalClose.addEventListener('click', fecharModal)
+djModal.addEventListener('click', (e) => { if (e.target === djModal) fecharModal() })
+djLoginBtn.addEventListener('click', fazerLogin)
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !djModal.classList.contains('hidden')) fazerLogin()
+})
+
+// ===== FILTROS =====
 djFilters.addEventListener('click', (e) => {
   const btn = e.target.closest('.filter-btn')
   if (!btn) return
@@ -82,7 +163,7 @@ function passaFiltro(item) {
   return true
 }
 
-// --- Render ---
+// ===== RENDER =====
 function isNovo(dataStr) {
   return Date.now() - new Date(dataStr).getTime() < 5 * 60 * 1000
 }
@@ -96,7 +177,9 @@ function renderizarPlaylist() {
     playlist.innerHTML = `
       <div class="empty-state">
         <i class="fas fa-music"></i>
-        ${sugestoes.length === 0 ? 'Nenhuma sugestão ainda. Seja o primeiro! 🎶' : 'Nada por aqui com esse filtro.'}
+        ${sugestoes.length === 0
+          ? 'Nenhuma sugestão ainda. Seja o primeiro! 🎶'
+          : 'Nada por aqui com esse filtro.'}
       </div>`
     return
   }
@@ -148,7 +231,7 @@ function renderizarPlaylist() {
   })
 }
 
-// --- Carregar sugestões do Supabase ---
+// ===== CARREGAR DADOS =====
 async function carregarSugestoes() {
   const { data, error } = await supabase
     .from('sugestoes')
@@ -156,12 +239,10 @@ async function carregarSugestoes() {
     .order('votos', { ascending: false })
 
   if (error) { console.error('Erro ao carregar sugestões:', error); return }
-
   sugestoes = data
   renderizarPlaylist()
 }
 
-// --- Carregar votos do dispositivo atual ---
 async function carregarVotos() {
   const deviceId = getDeviceId()
   const { data, error } = await supabase
@@ -170,19 +251,16 @@ async function carregarVotos() {
     .eq('device_id', deviceId)
 
   if (error) { console.error('Erro ao carregar votos:', error); return }
-
   votados = data.map(v => v.sugestao_id)
 }
 
-// --- Votar ---
+// ===== VOTAR =====
 async function votar(id) {
   if (votados.includes(id)) return
-
   const deviceId = getDeviceId()
 
   const { error: erroVoto } = await supabase
-    .from('votos')
-    .insert({ sugestao_id: id, device_id: deviceId })
+    .from('votos').insert({ sugestao_id: id, device_id: deviceId })
 
   if (erroVoto) { console.error('Erro ao registrar voto:', erroVoto); return }
 
@@ -190,9 +268,7 @@ async function votar(id) {
   if (!item) return
 
   const { error: erroUpdate } = await supabase
-    .from('sugestoes')
-    .update({ votos: item.votos + 1 })
-    .eq('id', id)
+    .from('sugestoes').update({ votos: item.votos + 1 }).eq('id', id)
 
   if (erroUpdate) { console.error('Erro ao atualizar votos:', erroUpdate); return }
 
@@ -201,30 +277,26 @@ async function votar(id) {
   renderizarPlaylist()
 }
 
-// --- Marcar status (só modo DJ) ---
+// ===== MARCAR STATUS =====
 async function marcarStatus(id, tipo) {
   const item = sugestoes.find(s => s.id === id)
   if (!item) return
 
   const novoValor = !item[tipo]
   const update = { [tipo]: novoValor }
-
   if (tipo === 'tocada' && novoValor) update.obtida = true
 
   const { error } = await supabase
-    .from('sugestoes')
-    .update(update)
-    .eq('id', id)
+    .from('sugestoes').update(update).eq('id', id)
 
   if (error) { console.error('Erro ao atualizar status:', error); return }
 
   item[tipo] = novoValor
   if (tipo === 'tocada' && novoValor) item.obtida = true
-
   renderizarPlaylist()
 }
 
-// --- Realtime: escuta novos pedidos e votos ---
+// ===== REALTIME =====
 function iniciarRealtime() {
   supabase
     .channel('sugestoes-channel')
@@ -234,7 +306,7 @@ function iniciarRealtime() {
     .subscribe()
 }
 
-// --- Envio do formulário ---
+// ===== FORMULÁRIO =====
 form.addEventListener('submit', async (e) => {
   e.preventDefault()
 
@@ -266,16 +338,17 @@ form.addEventListener('submit', async (e) => {
   form.reset()
 })
 
-// --- Expõe funções pro HTML (onclick inline) ---
+// ===== EXPÕE PRO HTML =====
 window.votar = votar
 window.marcarStatus = marcarStatus
 
-// --- Inicializa ---
+// ===== INIT =====
 async function init() {
   await carregarVotos()
   await carregarSugestoes()
   iniciarRealtime()
-  aplicarModoDJ()
+  const { data: { session } } = await supabase.auth.getSession()
+  atualizarBotaoDJ(session)
 }
 
 init()
